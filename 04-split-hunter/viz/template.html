@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wrote-I-That? — a confidence map</title>
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#0d1117;
+               font:13px/1.4 -apple-system, "Segoe UI", sans-serif; color:#e6edf3; }
+  canvas { position:absolute; inset:0; cursor:grab; }
+  canvas.dragging { cursor:grabbing; }
+  #hdr { position:absolute; top:0; left:0; right:0; z-index:2; display:flex; gap:18px;
+         align-items:center; padding:8px 14px; background:transparent; pointer-events:none;
+         white-space:nowrap; text-shadow:0 1px 4px #000; }
+  #hdr b { font-weight:600; }
+  #hdr .ctl { pointer-events:auto; display:flex; gap:6px; align-items:center; opacity:.9; }
+  #hdr select { background:rgba(13,17,23,.6); color:#e6edf3; border:1px solid #30363d;
+                border-radius:5px; padding:1px 4px; font-size:12px; }
+  #hdr label { font-size:12px; opacity:.85; }
+  #legend { display:flex; gap:9px; font-size:11px; opacity:.9; overflow:hidden; }
+  #legend span::before { content:"●"; margin-right:4px; }
+</style>
+</head>
+<body>
+<div id="hdr">
+  <b>Wrote-I-That?</b>
+  <span style="opacity:.6">pull = confidence · scroll to zoom</span>
+  <span class="ctl"><label>color</label>
+    <select id="colorSel"><option value="family">family</option><option value="lang">language</option></select>
+  </span>
+  <span class="ctl"><label>weights</label>
+    <select id="wSel"><option value="norm">balanced</option><option value="raw">raw</option></select>
+  </span>
+  <span class="ctl"><label><input type="checkbox" id="ghostChk" checked> instances</label></span>
+  <span id="legend"></span>
+</div>
+<canvas id="cv"></canvas>
+<script>
+const DATA = __DATA__;
+const MODELS = ["opus","fable","haiku","sonnet"];        // TL, TR, BR, BL
+const MCOLOR = {opus:"#e879f9", fable:"#22d3ee", haiku:"#fb923c", sonnet:"#a3e635"};
+const FCOLOR = {"assistant-wit":"#38bdf8","anti-proverb":"#f59e0b","dev-parody":"#a78bfa",
+                "erudition":"#f43f5e","near-miss":"#94a3b8","other":"#34d399"};
+const LCOLOR = {en:"#38bdf8", de:"#f59e0b"};
+const FLABEL = {"assistant-wit":"assistant wit","anti-proverb":"anti-proverb","dev-parody":"dev parody",
+                "erudition":"erudition","near-miss":"near miss","other":"other"};
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let W, H, dpr = window.devicePixelRatio || 1;
+let k = 1, tx = 0, ty = 0;                                // zoom transform
+let colorBy = "family", wMode = "norm", ghosts = true;
+
+// per-model min/max of means, for balanced mode
+const mm = {};
+for (const m of MODELS) {
+  const v = DATA.map(d => d.means[m]);
+  mm[m] = [Math.min(...v), Math.max(...v)];
+}
+function weight(m, val) {
+  if (wMode === "raw") return val / 10 + 0.03;
+  const [lo, hi] = mm[m];
+  return (val - lo) / (hi - lo + 1e-9) + 0.03;
+}
+function corners() {
+  const P = 90, T = 60;
+  return { opus:[P, T+P*0.6], fable:[W-P, T+P*0.6], haiku:[W-P, H-P*0.8], sonnet:[P, H-P*0.8] };
+}
+function bary(scoreOf) {          // scoreOf(model) -> value; returns [x,y]
+  const C = corners(); let x=0, y=0, s=0;
+  for (const m of MODELS) { const w = weight(m, scoreOf(m)); x += w*C[m][0]; y += w*C[m][1]; s += w; }
+  return [x/s, y/s];
+}
+function layout() {
+  for (const d of DATA) {
+    d.p = bary(m => d.means[m]);
+    d.reps = [0,1,2].map(r => bary(m => d.scores[m][r]));
+    d.sum = MODELS.reduce((a,m) => a + d.means[m], 0);
+    d.r = 4 + Math.sqrt(d.sum) * 1.7;
+  }
+  // collision relax on mean positions
+  for (let it = 0; it < 90; it++) {
+    for (let i = 0; i < DATA.length; i++) for (let j = i+1; j < DATA.length; j++) {
+      const a = DATA[i], b = DATA[j];
+      let dx = b.p[0]-a.p[0], dy = b.p[1]-a.p[1];
+      const dist = Math.hypot(dx,dy) || 0.01, min = a.r + b.r + 2;
+      if (dist < min) { const push = (min-dist)/2/dist; dx*=push; dy*=push;
+        a.p[0]-=dx; a.p[1]-=dy; b.p[0]+=dx; b.p[1]+=dy; }
+    }
+  }
+}
+function color(d) { return colorBy === "family" ? FCOLOR[d.family] : LCOLOR[d.lang]; }
+
+function wrap(text, max) {
+  const out = []; let line = "";
+  for (const w of text.split(" ")) {
+    if ((line + " " + w).trim().length > max) { out.push(line.trim()); line = w; }
+    else line += " " + w;
+  }
+  if (line.trim()) out.push(line.trim());
+  return out;
+}
+
+function draw() {
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const S = p => [p[0]*k+tx, p[1]*k+ty];      // world -> screen
+
+  // corner portraits
+  const C = corners();
+  for (const m of MODELS) {
+    const [cx, cy] = S(C[m]);
+    ctx.fillStyle = MCOLOR[m]; ctx.font = "600 15px -apple-system"; ctx.textAlign = "center";
+    ctx.fillText(m.toUpperCase(), cx, cy - 56);
+    const bins = new Array(11).fill(0);
+    for (const d of DATA) for (const v of d.scores[m]) bins[v]++;
+    const bw = 5, x0 = cx - 5.5*bw;
+    for (let b = 0; b <= 10; b++) {
+      const h = Math.min(30, bins[b] * 0.55);
+      ctx.globalAlpha = .8; ctx.fillRect(x0 + b*bw, cy - 18, bw-1, -h);
+    }
+    ctx.globalAlpha = .5; ctx.fillStyle = "#8b949e"; ctx.font = "10px -apple-system";
+    ctx.fillText("0", x0+2, cy-6); ctx.fillText("10", x0+10*bw+2, cy-6);
+    ctx.globalAlpha = 1;
+  }
+
+  // ghost instances
+  if (ghosts) for (const d of DATA) {
+    const [px, py] = S(d.p);
+    for (const rp of d.reps) {
+      const [gx, gy] = S(rp);
+      ctx.strokeStyle = color(d); ctx.globalAlpha = .10;
+      ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(gx,gy); ctx.stroke();
+      ctx.fillStyle = color(d); ctx.globalAlpha = .28;
+      ctx.beginPath(); ctx.arc(gx, gy, 2.5, 0, 7); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // dots
+  for (const d of DATA) {
+    const [px, py] = S(d.p);
+    ctx.fillStyle = color(d); ctx.shadowColor = color(d); ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(px, py, d.r, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // labels with LOD + greedy anti-overlap
+  const placed = [];
+  const lod = k < 1.5 ? 0 : k < 3 ? 1 : k < 5.5 ? 2 : 3;
+  if (lod > 0) {
+    ctx.textAlign = "left";
+    const sorted = [...DATA].sort((a,b) => b.sum - a.sum);
+    for (const d of sorted) {
+      const [px, py] = S(d.p);
+      if (px < -300 || px > W+100 || py < -100 || py > H+100) continue;
+      let lines, font;
+      if (lod === 1)      { lines = [d.l1]; font = "11px -apple-system"; }
+      else if (lod === 2) { lines = [d.l2]; font = "12px -apple-system"; }
+      else                { lines = wrap(d.text, 46); font = "13px -apple-system"; }
+      ctx.font = font;
+      const wpx = Math.max(...lines.map(l => ctx.measureText(l).width));
+      const hpx = lines.length * 15 + (lod === 3 ? 22 : 0);
+      const box = [px + d.r + 4, py - 7, wpx + 8, hpx + 4];
+      if (placed.some(b => !(box[0]+box[2] < b[0] || b[0]+b[2] < box[0] ||
+                             box[1]+box[3] < b[1] || b[1]+b[3] < box[1]))) continue;
+      placed.push(box);
+      ctx.fillStyle = "rgba(230,237,243,.92)";
+      lines.forEach((l, i) => ctx.fillText(l, px + d.r + 6, py + 4 + i*15));
+      if (lod === 3) {   // 0-10 strip with all 12 scores
+        const sy = py + 4 + lines.length*15 + 8, sx = px + d.r + 6, sw = 130;
+        ctx.strokeStyle = "rgba(139,148,158,.5)"; ctx.beginPath();
+        ctx.moveTo(sx, sy); ctx.lineTo(sx + sw, sy); ctx.stroke();
+        for (let t = 0; t <= 10; t += 5) {
+          ctx.fillStyle = "rgba(139,148,158,.6)"; ctx.font = "9px -apple-system";
+          ctx.fillText(t, sx + t/10*sw - 2, sy + 11);
+        }
+        for (const m of MODELS) for (const v of d.scores[m]) {
+          ctx.fillStyle = MCOLOR[m]; ctx.globalAlpha = .85;
+          ctx.beginPath(); ctx.arc(sx + v/10*sw, sy - 4 - MODELS.indexOf(m)*4, 2.4, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+}
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  cv.style.width = W+"px"; cv.style.height = H+"px";
+  layout(); draw();
+}
+// google-maps zoom: anchor at pointer
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  const nk = Math.min(20, Math.max(0.4, k * Math.exp(-e.deltaY * 0.0022)));
+  tx = e.clientX - (e.clientX - tx) * nk / k;
+  ty = e.clientY - (e.clientY - ty) * nk / k;
+  k = nk; draw();
+}, { passive:false });
+let drag = null;
+cv.addEventListener("mousedown", e => { drag = [e.clientX - tx, e.clientY - ty]; cv.classList.add("dragging"); });
+addEventListener("mousemove", e => { if (drag) { tx = e.clientX - drag[0]; ty = e.clientY - drag[1]; draw(); } });
+addEventListener("mouseup", () => { drag = null; cv.classList.remove("dragging"); });
+addEventListener("dblclick", () => { k = 1; tx = ty = 0; draw(); });
+
+function legend() {
+  const el = document.getElementById("legend");
+  const src = colorBy === "family"
+    ? Object.keys(FCOLOR).map(f => [FLABEL[f], FCOLOR[f]])
+    : [["english", LCOLOR.en], ["deutsch", LCOLOR.de]];
+  el.innerHTML = src.map(([n,c]) => `<span style="color:${c}">${n}</span>`).join("");
+}
+document.getElementById("colorSel").onchange = e => { colorBy = e.target.value; legend(); draw(); };
+document.getElementById("wSel").onchange = e => { wMode = e.target.value; layout(); draw(); };
+document.getElementById("ghostChk").onchange = e => { ghosts = e.target.checked; draw(); };
+
+addEventListener("resize", resize);
+legend(); resize();
+</script>
+</body>
+</html>

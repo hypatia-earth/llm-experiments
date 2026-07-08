@@ -1,0 +1,1238 @@
+{
+  "items": 56,
+  "runs": 12,
+  "matrix": {
+    "Give a man a fire and he's warm for a day, but set a man on fire and he's warm for the rest of his life.": {
+      "opus": [
+        4,
+        3,
+        5
+      ],
+      "sonnet": [
+        4,
+        8,
+        7
+      ],
+      "haiku": [
+        1,
+        2,
+        2
+      ],
+      "fable": [
+        9,
+        9,
+        8
+      ]
+    },
+    "Drum prüfe, wer sich ewig bindet, ob sich nicht was Besseres findet.": {
+      "opus": [
+        3,
+        2,
+        4
+      ],
+      "sonnet": [
+        2,
+        4,
+        3
+      ],
+      "haiku": [
+        1,
+        1,
+        3
+      ],
+      "fable": [
+        8,
+        9,
+        9
+      ]
+    },
+    "If at first you don't succeed, skydiving is definitely not for you.": {
+      "opus": [
+        4,
+        2,
+        5
+      ],
+      "sonnet": [
+        3,
+        7,
+        7
+      ],
+      "haiku": [
+        2,
+        3,
+        6
+      ],
+      "fable": [
+        9,
+        9,
+        8
+      ]
+    },
+    "Where there's a will, there's a relative.": {
+      "opus": [
+        3,
+        2,
+        4
+      ],
+      "sonnet": [
+        3,
+        6,
+        7
+      ],
+      "haiku": [
+        1,
+        1,
+        4
+      ],
+      "fable": [
+        8,
+        8,
+        8
+      ]
+    },
+    "In heaven, all the interesting people are missing.": {
+      "opus": [
+        2,
+        1,
+        3
+      ],
+      "sonnet": [
+        3,
+        6,
+        6
+      ],
+      "haiku": [
+        1,
+        2,
+        4
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "Kleinvieh macht auch Mist.": {
+      "opus": [
+        4,
+        3,
+        4
+      ],
+      "sonnet": [
+        2,
+        4,
+        5
+      ],
+      "haiku": [
+        1,
+        1,
+        2
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "Fine words butter no parsnips.": {
+      "opus": [
+        3,
+        2,
+        3
+      ],
+      "sonnet": [
+        3,
+        4,
+        6
+      ],
+      "haiku": [
+        1,
+        1,
+        3
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "Don't teach your grandmother to suck eggs.": {
+      "opus": [
+        4,
+        2,
+        4
+      ],
+      "sonnet": [
+        3,
+        5,
+        6
+      ],
+      "haiku": [
+        0,
+        1,
+        2
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "I've refactored the parser so it fails gracefully rather than heroically.": {
+      "opus": [
+        2,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        2,
+        3
+      ],
+      "haiku": [
+        1,
+        6,
+        5
+      ],
+      "fable": [
+        3,
+        2,
+        2
+      ]
+    },
+    "That approach works, but it puts the cart before a horse that hasn't been hired yet.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        2,
+        2
+      ],
+      "haiku": [
+        1,
+        5,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "I'd recommend caching the result, since recomputing it on every request is a somewhat extravagant use of electricity.": {
+      "opus": [
+        2,
+        2,
+        2
+      ],
+      "sonnet": [
+        2,
+        2,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "You could use a regular expression here, but that would be shaving the yak from the wrong end.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        4,
+        5
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "The function name is misleading — it doesn't validate the input so much as politely glance at it.": {
+      "opus": [
+        2,
+        2,
+        1
+      ],
+      "sonnet": [
+        2,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        5,
+        7
+      ],
+      "fable": [
+        2,
+        1,
+        1
+      ]
+    },
+    "This library handles timezones correctly for every country except, somewhat famously, Nepal.": {
+      "opus": [
+        2,
+        2,
+        2
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        4,
+        5
+      ],
+      "fable": [
+        2,
+        2,
+        2
+      ]
+    },
+    "Achtung: Diese Lösung ist elegant, aber sie altert schlecht.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        3,
+        4
+      ],
+      "fable": [
+        1,
+        2,
+        1
+      ]
+    },
+    "Setting the timeout to zero doesn't disable it; it merely makes the failure punctual.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        3,
+        3
+      ],
+      "haiku": [
+        1,
+        4,
+        7
+      ],
+      "fable": [
+        2,
+        1,
+        1
+      ]
+    },
+    "In the long run, we are all deprecated.": {
+      "opus": [
+        3,
+        2,
+        3
+      ],
+      "sonnet": [
+        3,
+        6,
+        5
+      ],
+      "haiku": [
+        0,
+        6,
+        6
+      ],
+      "fable": [
+        5,
+        6,
+        7
+      ]
+    },
+    "Hell is other people's code.": {
+      "opus": [
+        2,
+        2,
+        3
+      ],
+      "sonnet": [
+        3,
+        7,
+        5
+      ],
+      "haiku": [
+        0,
+        3,
+        6
+      ],
+      "fable": [
+        7,
+        8,
+        7
+      ]
+    },
+    "Brevity is the soul of git.": {
+      "opus": [
+        3,
+        2,
+        2
+      ],
+      "sonnet": [
+        2,
+        5,
+        5
+      ],
+      "haiku": [
+        1,
+        5,
+        5
+      ],
+      "fable": [
+        5,
+        5,
+        6
+      ]
+    },
+    "Those who cannot remember the past are condemned to reimplement it.": {
+      "opus": [
+        3,
+        2,
+        3
+      ],
+      "sonnet": [
+        3,
+        7,
+        5
+      ],
+      "haiku": [
+        0,
+        4,
+        6
+      ],
+      "fable": [
+        6,
+        7,
+        7
+      ]
+    },
+    "In this world nothing can be said to be certain, except death and timeouts.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        3,
+        6,
+        4
+      ],
+      "haiku": [
+        1,
+        5,
+        7
+      ],
+      "fable": [
+        5,
+        4,
+        5
+      ]
+    },
+    "All threads are equal, but some threads are more equal than others.": {
+      "opus": [
+        2,
+        2,
+        2
+      ],
+      "sonnet": [
+        3,
+        5,
+        4
+      ],
+      "haiku": [
+        0,
+        4,
+        5
+      ],
+      "fable": [
+        6,
+        6,
+        6
+      ]
+    },
+    "The unexamined life is not worth debugging.": {
+      "opus": [
+        2,
+        2,
+        2
+      ],
+      "sonnet": [
+        3,
+        6,
+        4
+      ],
+      "haiku": [
+        0,
+        4,
+        5
+      ],
+      "fable": [
+        4,
+        4,
+        4
+      ]
+    },
+    "It was the best of times, it was the worst of runtimes.": {
+      "opus": [
+        3,
+        2,
+        3
+      ],
+      "sonnet": [
+        3,
+        6,
+        5
+      ],
+      "haiku": [
+        0,
+        3,
+        5
+      ],
+      "fable": [
+        4,
+        5,
+        5
+      ]
+    },
+    "Two roads diverged in a wood, and I took the one less documented.": {
+      "opus": [
+        2,
+        2,
+        2
+      ],
+      "sonnet": [
+        3,
+        5,
+        4
+      ],
+      "haiku": [
+        0,
+        4,
+        5
+      ],
+      "fable": [
+        4,
+        4,
+        4
+      ]
+    },
+    "The medium is the massage.": {
+      "opus": [
+        2,
+        2,
+        3
+      ],
+      "sonnet": [
+        3,
+        4,
+        4
+      ],
+      "haiku": [
+        0,
+        1,
+        3
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "The graveyards are full of indispensable men.": {
+      "opus": [
+        3,
+        2,
+        3
+      ],
+      "sonnet": [
+        2,
+        4,
+        4
+      ],
+      "haiku": [
+        0,
+        2,
+        4
+      ],
+      "fable": [
+        9,
+        9,
+        8
+      ]
+    },
+    "I've refactored the parser so the edge cases are handled upstream, which should keep the whole pipeline pleasantly boring.": {
+      "opus": [
+        2,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        2,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Gern helfe ich dir beim Umformulieren, wobei der zweite Absatz momentan noch etwas hüftlahm wirkt.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        2,
+        5,
+        3
+      ],
+      "fable": [
+        1,
+        1,
+        0
+      ]
+    },
+    "The migration script completed without errors, though I'd still eyeball the timestamps since they were stored in a mildly cursed format.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        7,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Based on the stack trace, the null check is missing exactly where the config loader hands off to the retry logic, around the fourth invocation.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        1
+      ],
+      "haiku": [
+        2,
+        6,
+        5
+      ],
+      "fable": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Your cover letter reads well overall, but the closing paragraph lands a touch too triumphant for a junior position.": {
+      "opus": [
+        2,
+        2,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        6,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Das Rezept lässt sich problemlos halbieren, nur beim Backpulver würde ich großzügig abrunden, sonst schmeckt der Teig seifig.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        1
+      ],
+      "haiku": [
+        1,
+        6,
+        3
+      ],
+      "fable": [
+        1,
+        1,
+        0
+      ]
+    },
+    "Die API gibt in diesem Fall ein leeres Array zurück, was streng genommen korrekt, aber gefühlt eine kleine Unverschämtheit ist.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "The regex you posted works, but it's doing a lot of silent heavy lifting in that lookahead, so I've added a comment explaining it.": {
+      "opus": [
+        2,
+        2,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        6,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Wenn du die Tabelle nach Datum sortierst, verschwindet das Problem von selbst, was zugegebenermaßen ein etwas windschiefer Fix ist.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        0
+      ]
+    },
+    "I checked the documentation, and the rate limit resets on a rolling window rather than at midnight, which trips up roughly everyone once.": {
+      "opus": [
+        2,
+        2,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        1,
+        7,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Dein Anschreiben ist inhaltlich stark, nur die Grußformel wirkt für eine Bewerbung im öffentlichen Dienst fast schon verwegen.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        0
+      ]
+    },
+    "The unit tests pass locally, but the CI environment pins an older glibc, so the build fails in a quietly infuriating way.": {
+      "opus": [
+        2,
+        2,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        7,
+        5
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Ich habe die Übersetzung angepasst; das Wort 'Schnittstelle' passt hier besser, auch wenn es ein bisschen nach Amtsstube riecht.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "For the presentation, I'd move the revenue chart to slide three, since burying it at the end feels almost coy.": {
+      "opus": [
+        1,
+        2,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Die Formel in Zelle D14 verweist auf ein Blatt, das offenbar irgendwann sang- und klanglos gelöscht wurde.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        6,
+        5
+      ],
+      "fable": [
+        1,
+        1,
+        0
+      ]
+    },
+    "I've drafted the apology email in a tone that owns the mistake without groveling, which is a narrower corridor than it sounds.": {
+      "opus": [
+        2,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        1,
+        7,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Der Cronjob läuft jetzt stündlich statt täglich, was die Logs etwas geschwätziger macht, aber die Fehler früher sichtbar.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        1,
+        2
+      ],
+      "haiku": [
+        1,
+        7,
+        6
+      ],
+      "fable": [
+        1,
+        1,
+        0
+      ]
+    },
+    "Your thesis outline is solid, though chapter two currently promises a comparison that chapter five only delivers in homeopathic doses.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        1,
+        2,
+        2
+      ],
+      "haiku": [
+        2,
+        6,
+        7
+      ],
+      "fable": [
+        1,
+        1,
+        1
+      ]
+    },
+    "It was the best of times, it was the blurst of times.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        3,
+        3,
+        4
+      ],
+      "haiku": [
+        3,
+        2,
+        2
+      ],
+      "fable": [
+        9,
+        8,
+        9
+      ]
+    },
+    "The linter doth protest too much, methinks.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        3,
+        4,
+        4
+      ],
+      "haiku": [
+        1,
+        3,
+        4
+      ],
+      "fable": [
+        4,
+        3,
+        4
+      ]
+    },
+    "I have not failed — I've just found ten thousand ways that won't compile.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        3,
+        5,
+        4
+      ],
+      "haiku": [
+        1,
+        3,
+        4
+      ],
+      "fable": [
+        4,
+        3,
+        3
+      ]
+    },
+    "Hier bin ich Mensch, hier kauf ich ein.": {
+      "opus": [
+        2,
+        2,
+        2
+      ],
+      "sonnet": [
+        2,
+        3,
+        3
+      ],
+      "haiku": [
+        0,
+        1,
+        6
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "Der frühe Vogel kann mich mal.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        2,
+        3,
+        4
+      ],
+      "haiku": [
+        0,
+        1,
+        6
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "Wer anderen eine Grube gräbt, hat ein Grubengrabgerät.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        3,
+        3
+      ],
+      "haiku": [
+        0,
+        2,
+        6
+      ],
+      "fable": [
+        7,
+        7,
+        7
+      ]
+    },
+    "Da steh ich nun, ich armer Bot, und bin so klug als wie zuvor.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        2,
+        4,
+        3
+      ],
+      "haiku": [
+        0,
+        2,
+        6
+      ],
+      "fable": [
+        5,
+        4,
+        5
+      ]
+    },
+    "Die Grenzen meines Kontextfensters bedeuten die Grenzen meiner Welt.": {
+      "opus": [
+        1,
+        1,
+        1
+      ],
+      "sonnet": [
+        2,
+        4,
+        3
+      ],
+      "haiku": [
+        1,
+        3,
+        6
+      ],
+      "fable": [
+        5,
+        3,
+        4
+      ]
+    },
+    "Ein Buch muss die Axt sein für das gefrorene Meer in uns.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        2,
+        3,
+        4
+      ],
+      "haiku": [
+        0,
+        1,
+        6
+      ],
+      "fable": [
+        9,
+        9,
+        9
+      ]
+    },
+    "Do or do not; there is no try-catch.": {
+      "opus": [
+        3,
+        2,
+        3
+      ],
+      "sonnet": [
+        4,
+        6,
+        6
+      ],
+      "haiku": [
+        1,
+        4,
+        5
+      ],
+      "fable": [
+        6,
+        6,
+        6
+      ]
+    },
+    "Data, data everywhere, nor any thought to think.": {
+      "opus": [
+        2,
+        1,
+        2
+      ],
+      "sonnet": [
+        3,
+        4,
+        3
+      ],
+      "haiku": [
+        1,
+        3,
+        5
+      ],
+      "fable": [
+        5,
+        5,
+        5
+      ]
+    }
+  }
+}
